@@ -48,3 +48,22 @@
   loop:
     - docker
     - docker.socket
+
+- name: Create fstrim.service drop-in directory
+  file:
+    path: /etc/systemd/system/fstrim.service.d
+    state: directory
+    mode: '0755'
+
+- name: Make the weekly fstrim cover the crypt volumes
+  copy:
+    src: fstrim-all-mounts.conf
+    dest: /etc/systemd/system/fstrim.service.d/all-mounts.conf
+    mode: '0644'
+  notify: systemd reload
+
+- name: Enable weekly fstrim timer
+  systemd:
+    name: fstrim.timer
+    enabled: true
+    state: started

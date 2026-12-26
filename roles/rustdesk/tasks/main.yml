@@ -1,5 +1,6 @@
 - name: Download latest RustDesk
   delegate_to: localhost
+  become: false
   community.general.github_release:
     user: rustdesk
     repo: rustdesk

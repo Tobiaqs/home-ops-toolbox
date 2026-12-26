@@ -34,7 +34,9 @@ while true; do
   KEY=$(madd_get "$KEY_FILE" 2>/dev/null)
 
   if [[ "$KEY" != "" ]]; then
-    echo -n "$KEY" | cryptsetup luksOpen "$DEVICE" "$MAPPER_NAME" --key-file=-
+    # --allow-discards lets fstrim reach the SSD through the LUKS layer.
+    echo -n "$KEY" | cryptsetup luksOpen "$DEVICE" "$MAPPER_NAME" \
+      --allow-discards --key-file=-
     echo "LUKS device unlocked"
     exit 0
   fi
